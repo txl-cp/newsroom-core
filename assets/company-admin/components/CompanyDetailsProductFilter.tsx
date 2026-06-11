@@ -47,7 +47,7 @@ class CompanyDetailsProductFilterComponent extends React.PureComponent<IProps> {
 
     getDropdownItems(filter: any) {
         const sectionIds = new Set(this.props.companySections[this.props.currentCompany._id].map((section: any) => section._id));
-        const currentCompanyProducts: Set<string> = new Set(this.props.currentCompany.products.map(({_id}) => _id));
+        const currentCompanyProducts: Set<string> = new Set((this.props.currentCompany.products ?? []).map(({_id}) => _id));
 
         return this.props.products
             .filter((product: any) => sectionIds.has(product.product_type) && currentCompanyProducts.has(product._id))

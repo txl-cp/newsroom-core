@@ -91,3 +91,7 @@ export function hasSeatsAvailable(companyId: ICompany['_id'], seats: ISeats, pro
 export function seatOccupiedByUser(user: IUser, product: IProduct) {
     return user.products.find((userProduct: {section: string; _id: string}) => userProduct._id === product._id);
 }
+
+export function getUserType(user: IUser){
+    return get(user, 'user_type');
+}

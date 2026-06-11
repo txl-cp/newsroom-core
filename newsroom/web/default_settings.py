@@ -399,6 +399,15 @@ CLIENT_CONFIG = {
     },
     "agenda_sort_events_with_coverage_on_top": False,
     "collapsed_search_by_default": False,
+    "module_permissions": {
+        "user": {
+            "email": {
+                "edit": {
+                    "company_admin": False,
+                }
+            }
+        }
+    },
 }
 
 # Enable rendering of the date in the base view

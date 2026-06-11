@@ -19,7 +19,8 @@ import {IArticle, IUser} from 'interfaces';
 // TODO: Improve how we load Moment locales, based on server config
 import 'moment/locale/fr-ca';
 import 'moment/locale/fi';
-import {IDateFilter} from 'interfaces/common';
+import {IDateFilter, RecursiveKeyOf} from 'interfaces/common';
+import {IClientConfig, ModulePermissions} from 'globals';
 
 moment.locale(getLocale());
 window.moment = moment;
@@ -782,3 +783,22 @@ export function notificationsWillBePaused(pausedFrom: number, pausedTo: number):
 
 // eslint-disable-next-line
 export const noop = () => {};
+
+const findPermission = <T extends object>(k: RecursiveKeyOf<T>, p: T) => {
+    const [key, ...split] = k.split('.') as [keyof T, ...string[]];
+    const permission = p[key];
+    if(!split.length || typeof permission !== 'object' || !permission)
+        return permission;
+    const nextKey = split.join('.') as RecursiveKeyOf<typeof permission>;
+    return findPermission(nextKey, permission);
+
+};
+
+export const getPermission = (p: RecursiveKeyOf<ModulePermissions>, d = false) => {
+    const permissions: ModulePermissions = getConfig(
+        'module_permissions', 
+        {}
+    );
+    const permission = findPermission(p, permissions);
+    return typeof permission !== 'undefined' ? Boolean(permission): d;
+};

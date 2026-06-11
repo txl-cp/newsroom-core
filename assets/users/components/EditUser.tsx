@@ -10,7 +10,7 @@ import CheckboxInput from 'components/CheckboxInput';
 import AuditInformation from 'components/AuditInformation';
 import {EditUserProductPermission} from './EditUserProductPermission';
 
-import {gettext, noop} from 'utils';
+import {getPermission, gettext, noop} from 'utils';
 import {
     isUserAdmin,
     getUserTypes,
@@ -21,6 +21,7 @@ import {
     isUserCompanyAdmin,
     hasSeatsAvailable,
     seatOccupiedByUser,
+    getUserType,
 } from '../utils';
 import {approveUser} from '../actions';
 
@@ -227,7 +228,14 @@ const EditUserComponent: React.ComponentType<IProps> = (props: IProps) => {
                                 label={gettext('Email')}
                                 value={user.email}
                                 onChange={props.onChange_DEPRECATED}
-                                error={errors ? errors.email : null} />)}
+                                error={errors ? errors.email : null} 
+                                readOnly={
+                                    !getPermission(
+                                        `user.email.edit.${getUserType(currentUser)}`,
+                                        true
+                                    )
+                                }
+                            />)}
 
                             {hideFields.includes('phone') ? null : (<TextInput
                                 name='phone'

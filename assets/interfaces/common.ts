@@ -89,3 +89,27 @@ export interface IDateFilter {
 }
 
 export type IDateFilters = Array<IDateFilter>
+
+type UnionToIntersection<U> =
+  (U extends any ? (k: U) => void : never) extends
+  (k: infer I) => void ? I : never;
+
+export type MergeUnion<U> = {
+  [K in keyof UnionToIntersection<U>]: UnionToIntersection<U>[K];
+};
+
+export type RecursiveKeyOf<TObj extends object> = {
+    [TKey in keyof TObj & (string | number)]:
+      RecursiveKeyOfHandleValue<TObj[TKey], `${TKey}`>;
+}[keyof TObj & (string | number)];
+  
+type RecursiveKeyOfInner<TObj extends object> = {
+    [TKey in keyof TObj & (string | number)]:
+      RecursiveKeyOfHandleValue<TObj[TKey], | `.${TKey}`>;
+}[keyof TObj & (string | number)];
+  
+type RecursiveKeyOfHandleValue<TValue, Text extends string> =
+    TValue extends any[] ? Text :
+    TValue extends object
+      ? Text | `${Text}${RecursiveKeyOfInner<TValue>}`
+      : Text;

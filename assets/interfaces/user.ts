@@ -1,4 +1,4 @@
-import {TDatetime} from './common';
+import {MergeUnion, TDatetime} from './common';
 import {ICompany} from './company';
 import {ITopic} from './topic';
 
@@ -52,3 +52,19 @@ export interface IUser {
 
 type IUserProfileEditable = Pick<IUser, 'first_name' | 'last_name' | 'phone' | 'mobile' | 'role' | 'locale' | 'receive_email' | 'receive_app_notifications'>;
 export type IUserProfileUpdates = Partial<IUserProfileEditable>;
+
+type Resource = 'user';
+
+type Attribute = keyof Pick<IUser, 'email'>;
+
+type Action = 'read' | 'edit';
+
+type Subject = { [U in IUserType]: { [P in U]: boolean } }[IUserType];
+
+export type Permission<R extends string, A extends string> = Record<
+  R,
+   Partial<Record<A, Partial<Record<Action, Partial<MergeUnion<Subject>>>>>>
+  & Partial<Record<Action, Partial<MergeUnion<Subject>>>>
+>;
+
+export type UserPermission = Permission<Resource, Attribute>;

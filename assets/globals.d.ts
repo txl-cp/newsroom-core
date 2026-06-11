@@ -1,3 +1,7 @@
+import {MergeUnion, UserPermission} from 'interfaces';
+
+type ModulePermissions = Partial<MergeUnion<UserPermission>>
+
 interface IClientConfig {
     advanced_search: {
         agenda: Array<string>;
@@ -67,6 +71,7 @@ interface IClientConfig {
     show_default_time_frame_label?: boolean;
     agenda_default_filter_hide_planning: boolean;
     show_coverage_latest_version_only?: boolean;
+    module_permissions?: ModulePermissions;
 }
 
 interface Window {
