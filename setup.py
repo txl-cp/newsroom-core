@@ -13,7 +13,7 @@ with open(requirements_txt_path, 'r') as r:
         line.rsplit('\n', 1)[0]
         for line in r.readlines()
         if line.rsplit('\n', 1)[0] and not line.startswith('#') and 'superdesk-core.git' not in line
-    ] + ['superdesk-core @ git+https://github.com/superdesk/superdesk-core.git@v2.1.2']
+    ] + ['superdesk-core @ git+https://github.com/superdesk/superdesk-core.git@v2.5.0-rc0']
 
 setup(
     name='Newsroom-Core',
