@@ -22,5 +22,5 @@ reportlab==3.6.6
 MarkupSafe<2.1
 
 # Use develop branch for now (until 2.4 is released, to fix inclusion of `tests` from Superdesk)
-superdesk-core @ git+https://github.com/superdesk/superdesk-core.git@v2.1.2
+superdesk-core @ git+https://github.com/superdesk/superdesk-core.git@v2.5.0-rc3
 superdesk-planning==2.3.1
